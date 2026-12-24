@@ -3,12 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daylap: free time zone meeting planner</title>
-<meta name="description" content="Find a meeting time that works in every city. Add cities, see daylight side by side, drag to pick a time, then copy it or add it to your calendar. No sign-up.">
-<meta property="og:title" content="Daylap">
-<meta property="og:description" content="A free, open source time zone meeting planner. See daylight in every city and drag to pick a time.">
+<title>Time Zone Meeting Planner, Free and No Sign-up | Daylap</title>
+<meta name="description" content="Find a meeting time that works in every city. See daylight side by side, drag to pick a time, convert time zones by typing, and add it to your calendar. Free.">
+<link rel="canonical" href="https://xgaps.github.io/daylap/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Daylap">
+<meta property="og:title" content="Time Zone Meeting Planner, Free and No Sign-up | Daylap">
+<meta property="og:description" content="Find a meeting time that works in every city. See daylight side by side, drag to pick a time, convert time zones by typing, and add it to your calendar. Free.">
+<meta property="og:url" content="https://xgaps.github.io/daylap/">
+<meta property="og:image" content="https://xgaps.github.io/daylap/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Daylap, showing daylight in San Francisco, London and Bengaluru side by side">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://xgaps.github.io/daylap/#app","name":"Daylap","alternateName":"Daylap time zone meeting planner","url":"https://xgaps.github.io/daylap/","description":"Find a meeting time that works in every city. See daylight side by side, drag to pick a time, convert time zones by typing, and add it to your calendar. Free.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://xgaps.github.io/daylap/share.png","license":"https://opensource.org/license/mit","sameAs":"https://github.com/xgaps/daylap","publisher":{"@type":"Organization","name":"Gaps Labs","url":"https://gapsinc.xyz/"}},{"@type":"FAQPage","@id":"https://xgaps.github.io/daylap/#questions","mainEntity":[{"@type":"Question","name":"What is the best time for a meeting between the US and Europe?","acceptedAnswer":{"@type":"Answer","text":"From New York, 9:00 AM to 12:00 PM is 2:00 to 5:00 PM in London and 3:00 to 6:00 PM in Berlin. From San Francisco it’s tighter: 8:30 AM is 4:30 PM in London, so one side starts a little early."}},{"@type":"Question","name":"What is the best time for a meeting between the US and India?","acceptedAnswer":{"@type":"Answer","text":"There’s no hour when both sides are at work from 9 to 5. In winter, 7:30 AM in New York is 6:00 PM in India. From San Francisco, 6:00 PM is 7:30 AM the next morning in India. In summer India is an hour closer."}},{"@type":"Question","name":"Does Daylap handle daylight saving time?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every time uses the rules for the date you picked, not today’s. If a weekly meeting is going to move for someone when the clocks change, Daylap tells you the date."}},{"@type":"Question","name":"Can I convert a time by typing it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type something like “3pm Tokyo tomorrow”, “9:30 IST to PST” or “noon London on Jan 12”. Some short names mean more than one zone, like IST for India, Ireland and Israel, and Daylap asks which one you meant."}},{"@type":"Question","name":"Is it free, and do I need an account?","acceptedAnswer":{"@type":"Answer","text":"It’s free and there’s no account. The code is open source under the MIT license."}},{"@type":"Question","name":"Where does my data go?","acceptedAnswer":{"@type":"Answer","text":"Your cities and times stay in your own browser. The page has no ads and no tracking."}}]}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a9daf3'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffc93c'/%3E%3C/svg%3E">
+<link rel="preload" href="cities.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="core.js">
+<link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,8 +31,9 @@
 <main>
   <section class="sky" id="sky" data-sky="day">
     <div class="air" aria-hidden="true"><div class="orb" id="orb"></div></div>
+    <script>{const h=new Date().getHours();if(h<6||h>17)document.getElementById("sky").dataset.sky="night"}</script>
     <div id="guest" class="guest" hidden></div>
-    <h1 id="intro">Find a time that works in every city</h1>
+    <h1 id="intro">Find a meeting time across time zones</h1>
     <div class="ask">
       <label class="sr" for="q">Add a city or type a time</label>
       <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Add a city, or 3pm Tokyo">
@@ -56,9 +69,82 @@
     </div>
   </section>
 
-  <p class="fine">Blue is daylight in each city. Select a city to set its working hours.</p>
-  <p class="fine">Public holidays aren’t included. Cities from <a href="https://www.geonames.org/">GeoNames</a>. <a href="https://github.com/xgaps/daylap">Source on GitHub</a>. Made by <a href="https://hootnote.ai/">HootNote</a>. <button type="button" id="h24">24-hour clock</button></p>
+  <p class="fine">Blue is daylight in each city. Select a city to set its working hours. <button type="button" id="h24">24-hour clock</button></p>
+
+  <section class="hootnote" aria-labelledby="hoot-title">
+    <div>
+      <p class="by">Brought to you by <a href="https://gapsinc.xyz/">Gaps Labs</a>, the makers of</p>
+      <a class="owl" href="https://hootnote.ai/"><img src="hootnote.svg" width="174" height="30" alt="HootNote"></a>
+      <h2 id="hoot-title">You found the time. HootNote takes the notes.</h2>
+      <p>HootNote listens on your Mac during the meeting, with no bot in the call. When it ends, you get who said what, what was decided and who does what next.</p>
+      <p class="go"><a class="main" href="https://hootnote.ai/">Get HootNote free</a><a class="soft" href="https://hootnote.ai/demo/">Watch the demo</a></p>
+      <p class="small">For Apple silicon Macs. Works with Zoom, Google Meet, Microsoft Teams and in the room.</p>
+    </div>
+    <figure>
+      <figcaption>Example notes</figcaption>
+      <h3>Launch check-in</h3>
+      <p class="label">Decided</p>
+      <p>The new site goes live on Thursday.</p>
+      <p class="label">Next</p>
+      <ul><li>Maya sends the price list by Tuesday</li><li>Omar tests checkout on a phone</li></ul>
+    </figure>
+  </section>
+
+  <article class="read">
+    <h2>How to plan a meeting across time zones</h2>
+    <ol class="steps">
+      <li><b>Add each city.</b> Type a city, a country or a zone like CET. Yours is already there.</li>
+      <li><b>Drag to a time.</b> The blue bars show daylight, so you can see who’s awake and who isn’t.</li>
+      <li><b>Send it.</b> Copy the time written out for every city, or add it to your calendar.</li>
+    </ol>
+
+    <h2>Good meeting times for common cities</h2>
+    <p>The first city’s time comes first. These keep both sides as close to a 9 to 5 day as they can.</p>
+    <div class="wide"><table>
+      <thead><tr><th scope="col">Cities</th><th scope="col">In January</th><th scope="col">In July</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">San Francisco and London</th><td>8:30 AM is 4:30 PM</td><td>8:30 AM is 4:30 PM</td></tr>
+        <tr><th scope="row">New York and London</th><td>9:00 AM to 12:00 PM is 2:00 to 5:00 PM</td><td>9:00 AM to 12:00 PM is 2:00 to 5:00 PM</td></tr>
+        <tr><th scope="row">New York and Berlin</th><td>9:00 to 11:00 AM is 3:00 to 5:00 PM</td><td>9:00 to 11:00 AM is 3:00 to 5:00 PM</td></tr>
+        <tr><th scope="row">San Francisco and Bengaluru</th><td>6:00 PM is 7:30 AM the next day</td><td>6:30 PM is 7:00 AM the next day</td></tr>
+        <tr><th scope="row">New York and Bengaluru</th><td>7:30 AM is 6:00 PM</td><td>8:00 AM is 5:30 PM</td></tr>
+        <tr><th scope="row">London and Bengaluru</th><td>9:00 to 11:30 AM is 2:30 to 5:00 PM</td><td>9:00 AM to 12:30 PM is 1:30 to 5:00 PM</td></tr>
+        <tr><th scope="row">London and Singapore</th><td>8:30 AM is 4:30 PM</td><td>9:00 AM is 4:00 PM</td></tr>
+        <tr><th scope="row">San Francisco and Tokyo</th><td>4:00 PM is 9:00 AM the next day</td><td>4:30 PM is 8:30 AM the next day</td></tr>
+        <tr><th scope="row">New York and Tokyo</th><td>5:30 PM is 7:30 AM the next day</td><td>6:00 PM is 7:00 AM the next day</td></tr>
+        <tr><th scope="row">San Francisco and Sydney</th><td>2:00 to 5:00 PM is 9:00 AM to 12:00 PM the next day</td><td>4:00 PM is 9:00 AM the next day</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Weeks when your usual time is wrong</h2>
+    <p>The US and Europe don’t change their clocks on the same day. From March 14 to 27, 2027, and again from October 31 to November 6, London is 4 hours ahead of New York instead of 5, and 7 ahead of San Francisco instead of 8. A weekly call moves by an hour for one side.</p>
+    <p><a href="clock-changes-2027/">See every clock change in 2027</a></p>
+
+    <h2>Questions</h2>
+    <details><summary>What is the best time for a meeting between the US and Europe?</summary><p>From New York, 9:00 AM to 12:00 PM is 2:00 to 5:00 PM in London and 3:00 to 6:00 PM in Berlin. From San Francisco it’s tighter: 8:30 AM is 4:30 PM in London, so one side starts a little early.</p></details>
+    <details><summary>What is the best time for a meeting between the US and India?</summary><p>There’s no hour when both sides are at work from 9 to 5. In winter, 7:30 AM in New York is 6:00 PM in India. From San Francisco, 6:00 PM is 7:30 AM the next morning in India. In summer India is an hour closer.</p></details>
+    <details><summary>Does Daylap handle daylight saving time?</summary><p>Yes. Every time uses the rules for the date you picked, not today’s. If a weekly meeting is going to move for someone when the clocks change, Daylap tells you the date.</p></details>
+    <details><summary>Can I convert a time by typing it?</summary><p>Yes. Type something like “3pm Tokyo tomorrow”, “9:30 IST to PST” or “noon London on Jan 12”. Some short names mean more than one zone, like IST for India, Ireland and Israel, and Daylap asks which one you meant.</p></details>
+    <details><summary>Is it free, and do I need an account?</summary><p>It’s free and there’s no account. The code is open source under the MIT license.</p></details>
+    <details><summary>Where does my data go?</summary><p>Your cities and times stay in your own browser. The page has no ads and no tracking.</p></details>
+  </article>
 </main>
+<footer class="foot">
+  <div class="more"><h2>More from gaps labs</h2>
+    <ul>
+      <li><a href="https://hootnote.ai">HootNote, AI meeting notes for Mac</a></li>
+      <li><a href="https://camlight.io">Camlight, webcam filters for Mac</a></li>
+      <li><a href="https://tidyshow.com">TidyShow, screen recorder for Mac</a></li>
+      <li><a href="https://eddeh.app">Eddeh, menu bar toolkit for Mac</a></li>
+      <li><a href="https://referred.io">referred, professional network run by AI agents</a></li>
+    </ul>
+  </div>
+  <div class="end">
+    <p>Daylap is a <a href="https://gapsinc.xyz/">Gaps Labs</a> product. Cities from <a href="https://www.geonames.org/">GeoNames</a>. Public holidays aren’t included.</p>
+    <p><a href="clock-changes-2027/">Clock changes in 2027</a><a href="https://github.com/xgaps/daylap">Source on GitHub</a></p>
+  </div>
+</footer>
+<noscript><p class="fine">Daylap needs JavaScript to show the planner.</p></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

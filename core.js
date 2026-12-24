@@ -378,7 +378,7 @@ export function makePlaces(data, now = Date.now()) {
       const pre = [];
       for (const c of cities) if (c.key.startsWith(key)) { pre.push(c); if (pre.length > 11) break; }
       for (const a of areas) if (a.part === 0 && a.key.startsWith(key)) pre.push(a);
-      pre.sort((x, y) => y.pop - x.pop);
+      const weight = p => p.pop * (p.region ? 0.2 : 1); pre.sort((x, y) => weight(y) - weight(x));   // cities before the regions named after them
       if (key.length > 2) pre.splice(1, 0, ...zones.filter(z => plain(z.name).startsWith(key)).slice(0, 2));
       pre.forEach(add);
       const q = qualified(key.split(' ')); add(q);

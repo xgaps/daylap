@@ -40,4 +40,6 @@ Run the tests with `npm install` and then `npm test`. Rebuild the city list with
 - Each city's time zone was looked up with [geo-tz](https://github.com/evansiroky/node-geo-tz), which uses data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
 - Fonts: [Inter](https://github.com/rsms/inter) and [Source Serif 4](https://github.com/adobe-fonts/source-serif), under the SIL Open Font License.
 
-The code is under the [MIT license](LICENSE).
+Daylap is a [Gaps Labs](https://gapsinc.xyz/) product, from the makers of [HootNote](https://hootnote.ai), AI meeting notes for Mac.
+
+The code is under the [MIT license](LICENSE). The HootNote name and logo aren't part of it, so take them out if you publish your own version.
