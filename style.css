@@ -132,7 +132,7 @@ html:not([data-ready]) .orb{visibility:hidden}
 .read h2{margin:64px 0 16px;font:400 30px/1.2 var(--serif);color:var(--ink);text-wrap:balance}.read h2:first-child{margin-top:0}
 .read p+p{margin-top:14px}.read a{color:var(--ink);text-underline-offset:4px}
 .steps{counter-reset:s}.steps li{counter-increment:s;position:relative;padding:0 0 14px 40px}.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:99px;background:var(--daylight);color:var(--ink);font-size:14px;line-height:26px;text-align:center}.steps b{color:var(--ink)}
-.wide{overflow-x:auto;margin-top:20px}
+.wide{overflow-x:auto;margin-top:20px}.wide+p{margin-top:24px}
 .read table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
 .read th,.read td{padding:14px 20px 14px 0;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top;font-weight:400}.read th[scope=row]{color:var(--ink)}.read thead th{color:var(--ink3);font-size:14px}
 .read details{border-bottom:1px solid var(--hair)}.read summary{padding:18px 32px 18px 0;color:var(--ink);font-size:17px;cursor:pointer;list-style:none;position:relative}.read summary::-webkit-details-marker{display:none}
