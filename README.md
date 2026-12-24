@@ -1,8 +1,8 @@
-# Time zone planner
+# Daylap
 
-Find a meeting time that works in every city. Free, no sign-up, and nothing you type leaves your browser.
+A time zone meeting planner. Find a time that works in every city. Free, no sign-up, and nothing you type leaves your browser.
 
-**Try it:** https://xgaps.github.io/time-zone-planner/
+**Try it:** https://xgaps.github.io/daylap/
 
 - See real daylight in each city, side by side.
 - Drag the slider to pick a time. Every city's time moves with it.
@@ -15,8 +15,8 @@ Find a meeting time that works in every city. Free, no sign-up, and nothing you 
 There's no build step.
 
 ```
-git clone https://github.com/xgaps/time-zone-planner.git
-cd time-zone-planner
+git clone https://github.com/xgaps/daylap.git
+cd daylap
 npm start
 ```
 

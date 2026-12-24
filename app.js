@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 
 const pageAddress = () => location.origin + location.pathname;
-const STORE = 'time-zone-planner-1', MAX = 10;
+const STORE = 'daylap-1', MAX = 10;
 
 let P;                       // places
 const S = { rows: [], t: 0, dur: 30, date: null, strip: null, h24: false, picked: false, live: false, open: null, guest: null, me: null };

@@ -526,8 +526,8 @@ export function unpack(hash, places) {
 const icsText = s => s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
 const fold = line => { let out = '', n = 0; for (const ch of line) { const b = new TextEncoder().encode(ch).length; if (n + b > 73) { out += '\r\n '; n = 1; } out += ch; n += b; } return out; };
 export function calendarFile({ t, dur, title, details, link, now = Date.now() }) {
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Time zone planner//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
-    'UID:' + stamp(t) + '-' + dur + '-' + now + '@time-zone-planner', 'DTSTAMP:' + stamp(now), 'DTSTART:' + stamp(t), 'DTEND:' + stamp(t + dur * MIN),
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Daylap//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    'UID:' + stamp(t) + '-' + dur + '-' + now + '@daylap', 'DTSTAMP:' + stamp(now), 'DTSTART:' + stamp(t), 'DTEND:' + stamp(t + dur * MIN),
     'SUMMARY:' + icsText(title), 'DESCRIPTION:' + icsText(details), ...(link ? ['URL:' + link] : []), 'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
 }
 export const googleLink = ({ t, dur, title, details }) => 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + stamp(t) + '/' + stamp(t + dur * MIN) + '&details=' + encodeURIComponent(details);
