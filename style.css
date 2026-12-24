@@ -18,7 +18,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1200px;margin:auto;padding:16px 24px}
-.brand{display:flex;align-items:center;gap:12px;min-height:44px;font-size:17px;color:var(--ink);text-decoration:none}.brand .sun{width:14px;height:14px}
+.brand{display:flex;white-space:nowrap;align-items:center;gap:12px;min-height:44px;font-size:17px;color:var(--ink);text-decoration:none}.brand .sun{width:14px;height:14px}
 
 main{max-width:1200px;margin:auto;padding:0 24px 80px}
 .sky{position:relative;border-radius:28px;padding:88px 24px 128px;text-align:center;color:var(--on)}
