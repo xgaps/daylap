@@ -19,9 +19,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://xgaps.github.io/daylap/#app","name":"Daylap","alternateName":"Daylap time zone meeting planner","url":"https://xgaps.github.io/daylap/","description":"Find a meeting time that works in every city. See daylight side by side, drag to pick a time, convert time zones by typing, and add it to your calendar. Free.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://xgaps.github.io/daylap/share.png","license":"https://opensource.org/license/mit","sameAs":"https://github.com/xgaps/daylap","publisher":{"@type":"Organization","name":"Gaps Labs","url":"https://gapsinc.xyz/"}},{"@type":"FAQPage","@id":"https://xgaps.github.io/daylap/#questions","mainEntity":[{"@type":"Question","name":"What is the best time for a meeting between the US and Europe?","acceptedAnswer":{"@type":"Answer","text":"From New York, 9:00 AM to 12:00 PM is 2:00 to 5:00 PM in London and 3:00 to 6:00 PM in Berlin. From San Francisco it’s tighter: 8:30 AM is 4:30 PM in London, so one side starts a little early."}},{"@type":"Question","name":"What is the best time for a meeting between the US and India?","acceptedAnswer":{"@type":"Answer","text":"There’s no hour when both sides are at work from 9 to 5. In winter, 7:30 AM in New York is 6:00 PM in India. From San Francisco, 6:00 PM is 7:30 AM the next morning in India. In summer India is an hour closer."}},{"@type":"Question","name":"Does Daylap handle daylight saving time?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every time uses the rules for the date you picked, not today’s. If a weekly meeting is going to move for someone when the clocks change, Daylap tells you the date."}},{"@type":"Question","name":"Can I convert a time by typing it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type something like “3pm Tokyo tomorrow”, “9:30 IST to PST” or “noon London on Jan 12”. Some short names mean more than one zone, like IST for India, Ireland and Israel, and Daylap asks which one you meant."}},{"@type":"Question","name":"Is it free, and do I need an account?","acceptedAnswer":{"@type":"Answer","text":"It’s free and there’s no account. The code is open source under the MIT license."}},{"@type":"Question","name":"Where does my data go?","acceptedAnswer":{"@type":"Answer","text":"Your cities and times stay in your own browser. The page has no ads and no tracking."}}]}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a9daf3'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffc93c'/%3E%3C/svg%3E">
 <link rel="preload" href="cities.json" as="fetch" crossorigin>
-<link rel="modulepreload" href="core.js">
+<link rel="modulepreload" href="core.js?v=3">
 <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -145,6 +145,6 @@
   </div>
 </footer>
 <noscript><p class="fine">Daylap needs JavaScript to show the planner.</p></noscript>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>

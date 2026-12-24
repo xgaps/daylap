@@ -1,4 +1,4 @@
-import * as C from './core.js';
+import * as C from './core.js?v=3';
 
 const { MIN, HOUR } = C;
 const $ = id => document.getElementById(id);
