@@ -1,0 +1,22 @@
+{
+  "name": "time-zone-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Find a meeting time that works in every city",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://xgaps.github.io/time-zone-planner/",
+  "repository": "github:xgaps/time-zone-planner",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test",
+    "cities": "node tools/make-cities.mjs"
+  },
+  "devDependencies": {
+    "all-the-cities": "^3.1.0",
+    "cities.json": "^1.1.67",
+    "geo-tz": "^8.1.11",
+    "jsdom": "^31.3.0",
+    "luxon": "^3.7.2"
+  }
+}

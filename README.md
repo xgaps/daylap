@@ -1,0 +1,43 @@
+# Time zone planner
+
+Find a meeting time that works in every city. Free, no sign-up, and nothing you type leaves your browser.
+
+**Try it:** https://xgaps.github.io/time-zone-planner/
+
+- See real daylight in each city, side by side.
+- Drag the slider to pick a time. Every city's time moves with it.
+- Type a line like `3pm Tokyo tomorrow` or `9:30 IST to PST` to convert it.
+- Copy the time for everyone, or add it to Google Calendar, Apple Calendar or Outlook.
+- Weekly meeting? It tells you when a clock change will move it for someone.
+
+## Run it
+
+There's no build step.
+
+```
+git clone https://github.com/xgaps/time-zone-planner.git
+cd time-zone-planner
+npm start
+```
+
+Then open http://localhost:8000.
+
+## How it works
+
+| File | What it does |
+| --- | --- |
+| `core.js` | Times, clock changes, daylight, city lookup and reading typed text. It never touches the page. |
+| `app.js` | The page itself |
+| `cities.json` | 23,416 places in 395 time zones |
+
+Time zone rules come from your browser, so they stay as current as the browser is. Public holidays aren't included.
+
+Run the tests with `npm install` and then `npm test`. Rebuild the city list with `npm run cities`.
+
+## Credits
+
+- Cities from [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), through [all-the-cities](https://www.npmjs.com/package/all-the-cities) and [cities.json](https://www.npmjs.com/package/cities.json). Some names were changed, and coordinates are rounded.
+- Each city's time zone was looked up with [geo-tz](https://github.com/evansiroky/node-geo-tz), which uses data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+- Fonts: [Inter](https://github.com/rsms/inter) and [Source Serif 4](https://github.com/adobe-fonts/source-serif), under the SIL Open Font License.
+
+The code is under the [MIT license](LICENSE).

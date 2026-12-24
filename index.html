@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time zone planner: find a time that works in every city</title>
+<meta name="description" content="Free time zone meeting planner. Add cities, see daylight side by side, drag to pick a time, then copy it or add it to your calendar. No sign-up.">
+<meta property="og:title" content="Time zone planner">
+<meta property="og:description" content="Find a meeting time that works in every city. Free and open source.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a9daf3'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffc93c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><i class="sun"></i>Time zone planner</a>
+</header>
+
+<main>
+  <section class="sky" id="sky" data-sky="day">
+    <div class="air" aria-hidden="true"><div class="orb" id="orb"></div></div>
+    <div id="guest" class="guest" hidden></div>
+    <h1 id="intro">Find a time that works in every city</h1>
+    <div class="ask">
+      <label class="sr" for="q">Add a city or type a time</label>
+      <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Add a city, or 3pm Tokyo">
+      <ul id="list" role="listbox" aria-label="Suggestions" hidden></ul>
+    </div>
+    <div id="echo" class="echo" role="status" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="card" aria-label="Planner">
+    <div class="days">
+      <button type="button" class="step" id="prev" aria-label="Earlier days">‹</button>
+      <div id="days" class="strip" role="group" aria-label="Day"></div>
+      <button type="button" class="step" id="next" aria-label="Later days">›</button>
+    </div>
+
+    <ol id="rows" class="rows"></ol>
+    <div id="editor"></div>
+
+    <div class="pick">
+      <div class="when">
+        <p class="big" id="big"></p>
+        <p id="fit"></p>
+      </div>
+      <div class="acts">
+        <button type="button" class="main" id="copy">Copy</button>
+        <details class="cal" id="cal"><summary class="soft">Add to calendar</summary>
+          <div><a id="gcal" target="_blank" rel="noopener">Google Calendar</a><button type="button" id="ics">Apple or Outlook file</button></div>
+        </details>
+      </div>
+      <p class="weekly" id="weekly" hidden></p>
+      <p class="said" id="said" role="status" aria-live="polite"></p>
+      <textarea id="manual" readonly hidden aria-label="Text to copy"></textarea>
+    </div>
+  </section>
+
+  <p class="fine">Blue is daylight in each city. Select a city to set its working hours.</p>
+  <p class="fine">Public holidays aren’t included. Cities from <a href="https://www.geonames.org/">GeoNames</a>. <a href="https://github.com/xgaps/time-zone-planner">Source on GitHub</a>. Made by <a href="https://hootnote.ai/">HootNote</a>. <button type="button" id="h24">24-hour clock</button></p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
