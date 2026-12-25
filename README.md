@@ -4,11 +4,21 @@ A time zone meeting planner. Find a time that works in every city. Free, no sign
 
 **Try it:** https://xgaps.github.io/daylap/
 
+![San Francisco, London and Bengaluru side by side in Daylap, with daylight in blue and one slider set to 7:00 AM, 3:00 PM and 8:30 PM](docs/compare.png)
+
 - See real daylight in each city, side by side.
 - Drag the slider to pick a time. Every city's time moves with it.
 - Type a line like `3pm Tokyo tomorrow` or `9:30 IST to PST` to convert it.
 - Copy the time for everyone, or add it to Google Calendar, Apple Calendar or Outlook.
 - Weekly meeting? It tells you when a clock change will move it for someone.
+
+### Type a time to convert it
+
+![Typing 3pm Tokyo tomorrow in Daylap, which answers 10:00 PM Friday in San Francisco](docs/convert.png)
+
+### Works on your phone
+
+<img src="docs/phone.png" width="320" alt="Daylap at phone width, comparing San Francisco, London and Bengaluru">
 
 ## Run it
 
